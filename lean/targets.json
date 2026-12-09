@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153419-B400-DeSalvoGeometricSumSecondOrderBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(c\\ge 1\\) be an integer and let \\(X_1,\\dots,X_c\\) be independent with \\(X_j\\sim\\mathrm{Geom}(1-y_j)\\), where \\(0<y_j<1\\). Set\n\\[\nW=\\sum_{j=1}^c X_j,\\qquad w=\\frac{1}{c}\\sum_{j=1}^c y_j,\\qquad S_2=\\sum_{j=1}^c (y_j-w)^2.\n\\]\nWrite \\(P=\\mathrm{NB}(c,w)\\) and let \\(T\\) be the law obtained by shifting \\(\\mathrm{NB}(c+2,w)\\) upward by two. Use the signed correction\n\\[\n\\Delta=\\frac{S_2}{2(1-w)^2}(T-P).\n\\]\nProve the second-order bound\n\\[\nd_{\\mathrm{TV}}\\bigl(\\mathcal L(W),P+\\Delta\\bigr)\\leq \\frac{9}{2(1-w)^2}S_2.\n\\]",
+          "title": "Second-order bound for mean-matched geometric sums (DeSalvo, Open Problem 2)",
+          "value": "The bound quantifies how matching the arithmetic mean of the geometric continuation probabilities cancels the linear error in negative-binomial approximation. It controls the error of a concrete signed approximation by the sum of squared deviations."
+        },
+        "zh": {
+          "statement": "设 \\(c\\ge 1\\) 为整数，\\(X_1,\\dots,X_c\\) 相互独立，且 \\(X_j\\sim\\mathrm{Geom}(1-y_j)\\)，其中 \\(0<y_j<1\\)。令\n\\[\nW=\\sum_{j=1}^c X_j,\\qquad w=\\frac{1}{c}\\sum_{j=1}^c y_j,\\qquad S_2=\\sum_{j=1}^c (y_j-w)^2.\n\\]\n记 \\(P=\\mathrm{NB}(c,w)\\)，记 \\(T\\) 为将 \\(\\mathrm{NB}(c+2,w)\\) 向上平移两个单位所得的分布。取带符号修正\n\\[\n\\Delta=\\frac{S_2}{2(1-w)^2}(T-P).\n\\]\n证明以下二阶界\n\\[\nd_{\\mathrm{TV}}\\bigl(\\mathcal L(W),P+\\Delta\\bigr)\\leq \\frac{9}{2(1-w)^2}S_2.\n\\]",
+          "title": "均值匹配的几何随机变量之和的二阶界（DeSalvo，开放问题 2）",
+          "value": "该估计量化了匹配几何分布继续概率的算术平均后，负二项逼近中一阶误差抵消的效果，并以参数离差平方和控制显式带符号逼近的误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen DeSalvo"
+        ],
+        "locator": "arXiv:2611.00275v1, §6, Open Problem 2 (printed p. 34), with the domain from Corollary 2.14 and the arithmetic match in Remark 2.18.",
+        "path": "README.md",
+        "prior_credit": "DeSalvo records first-order cancellation for arithmetic-mean-matched continuation probabilities and reports numerical second-order behavior. The TrureTuring contributors give the explicit mass-zero signed correction and prove its distance bound in GeometricSum.Correction.result at the pinned revision.",
+        "revision": "2945b119d901ca2466a84f023eedeb682ef191b1",
+        "sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844"
+      },
+      "state": "preparing",
+      "target_digest": "72f22ba3ed74de48b7955cd26202ef23d3386260163d33a75798929c77c88c23"
+    }
+  }
 }
