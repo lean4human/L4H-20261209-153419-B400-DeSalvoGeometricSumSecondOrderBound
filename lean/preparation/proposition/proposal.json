@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(c\\ge 1\\) be an integer and let \\(X_1,\\dots,X_c\\) be independent with \\(X_j\\sim\\mathrm{Geom}(1-y_j)\\), where \\(0<y_j<1\\).",
+      "id": "domain",
+      "lean_fragment": "  ∀ (c : ℕ) (y : Fin c → ℝ), 0 < c →\n    (∀ j : Fin c, 0 < y j) → (∀ j : Fin c, y j < 1) →\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The geometric mass on \\(\\mathbb N=\\{0,1,2,\\ldots\\}\\) is \\(\\Pr(X_j=n)=(1-y_j)y_j^n\\).",
+      "id": "geometric-sum",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.geomLaw (y : ℝ) : PowerSeries ℝ :=\n  PowerSeries.mk fun n : ℕ => (1 - y) * y ^ n\n\n/-- Multiplying the mass series convolves the independent count laws. -/\nnoncomputable def DeSalvoGeometricSum.countLaw {c : ℕ} (y : Fin c → ℝ) : PowerSeries ℝ :=\n  Finset.prod Finset.univ (fun j : Fin c => DeSalvoGeometricSum.geomLaw (y j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\nW=\\sum_{j=1}^c X_j,\\qquad w=\\frac{1}{c}\\sum_{j=1}^c y_j,\\qquad S_2=\\sum_{j=1}^c (y_j-w)^2.\n\\]",
+      "id": "mean-and-spread",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.countLaw {c : ℕ} (y : Fin c → ℝ) : PowerSeries ℝ :=\n  Finset.prod Finset.univ (fun j : Fin c => DeSalvoGeometricSum.geomLaw (y j))\n\nnoncomputable def DeSalvoGeometricSum.nb (c : ℕ) (w : ℝ) : PowerSeries ℝ :=\n  DeSalvoGeometricSum.geomLaw w ^ c\n\nnoncomputable def DeSalvoGeometricSum.mean {c : ℕ} (y : Fin c → ℝ) : ℝ :=\n  Finset.sum Finset.univ (fun j : Fin c => y j) / (c : ℝ)\n\nnoncomputable def DeSalvoGeometricSum.spread {c : ℕ} (y : Fin c → ℝ) (r : ℕ) : ℝ :=\n  Finset.sum Finset.univ (fun j : Fin c => |y j - DeSalvoGeometricSum.mean y| ^ r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any positive integer \\(k\\), \\(\\mathrm{NB}(k,w)\\) is the law of the sum of \\(k\\) independent \\(\\mathrm{Geom}(1-w)\\) counts.",
+      "id": "negative-binomial",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.nb (c : ℕ) (w : ℝ) : PowerSeries ℝ :=\n  DeSalvoGeometricSum.geomLaw w ^ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let \\(T\\) be the law obtained by shifting \\(\\mathrm{NB}(c+2,w)\\) upward by two.",
+      "id": "shifted-negative-binomial",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.shiftedNB (c : ℕ) (w : ℝ) : PowerSeries ℝ :=\n  PowerSeries.X ^ 2 * DeSalvoGeometricSum.nb (c + 2) w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the signed correction\n\\[\n\\Delta=\\frac{S_2}{2(1-w)^2}(T-P).\n\\]",
+      "id": "signed-correction",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.correction {c : ℕ} (y : Fin c → ℝ) : PowerSeries ℝ :=\n  let w := DeSalvoGeometricSum.mean y\n  PowerSeries.C (DeSalvoGeometricSum.spread y 2 / (2 * (1 - w) ^ 2)) *\n    (DeSalvoGeometricSum.shiftedNB c w - DeSalvoGeometricSum.nb c w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the resulting absolutely summable masses, the signed total variation distance is \\(d_{\\mathrm{TV}}(p,q)=\\tfrac12\\sum_{n\\geq 0}|p(n)-q(n)|\\).",
+      "id": "signed-distance",
+      "lean_fragment": "noncomputable def DeSalvoGeometricSum.tv (p q : PowerSeries ℝ) : ℝ :=\n  (tsum fun n : ℕ => |PowerSeries.coeff n p - PowerSeries.coeff n q|) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the second-order bound\n\\[\nd_{\\mathrm{TV}}\\bigl(\\mathcal L(W),P+\\Delta\\bigr)\\leq \\frac{9}{2(1-w)^2}S_2.\n\\]",
+      "id": "upper-bound",
+      "lean_fragment": "      DeSalvoGeometricSum.tv (DeSalvoGeometricSum.countLaw y)\n        (DeSalvoGeometricSum.nb c w + DeSalvoGeometricSum.correction y) ≤\n        (9 / (2 * (1 - w) ^ 2)) * DeSalvoGeometricSum.spread y 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2945b119d901ca2466a84f023eedeb682ef191b1",
+  "reading": {
+    "en": {
+      "contribution": "Shift the negative-binomial law of shape increased by two upward by two counts and subtract the original reference law. Scale the difference by the squared spread divided by twice the squared common success probability. The resulting correction has total mass zero. The signed distance is bounded by the squared spread multiplied by nine divided by twice the squared common success probability.",
+      "credit": "Stephen DeSalvo asked the second open problem in his 2026 preprint on Stein’s method for negative binomial and hyper-negative-binomial laws. The Trureturing contributors supplied the explicit correction and multiplier and proved the estimate in their registered Lean theorem.",
+      "motivation": "Near a common parameter, arithmetic averaging of the continuation probabilities cancels the linear variation in the law of the independent sum. An explicit bound in terms of squared deviations quantifies the remaining error of the signed approximation.",
+      "statement": "Let \\(c\\ge 1\\) be an integer and let \\(X_1,\\dots,X_c\\) be independent with \\(X_j\\sim\\mathrm{Geom}(1-y_j)\\), where \\(0<y_j<1\\). Set\n\\[\nW=\\sum_{j=1}^c X_j,\\qquad w=\\frac{1}{c}\\sum_{j=1}^c y_j,\\qquad S_2=\\sum_{j=1}^c (y_j-w)^2.\n\\]\nWrite \\(P=\\mathrm{NB}(c,w)\\) and let \\(T\\) be the law obtained by shifting \\(\\mathrm{NB}(c+2,w)\\) upward by two. Use the signed correction\n\\[\n\\Delta=\\frac{S_2}{2(1-w)^2}(T-P).\n\\]\nProve the second-order bound\n\\[\nd_{\\mathrm{TV}}\\bigl(\\mathcal L(W),P+\\Delta\\bigr)\\leq \\frac{9}{2(1-w)^2}S_2.\n\\]",
+      "title": "Second-order bound for mean-matched geometric sums (DeSalvo, Open Problem 2)"
+    },
+    "zh": {
+      "contribution": "将形状参数增加二的负二项分布向上平移两个计数，再减去原参照分布。用离差平方和除以共同成功概率平方的两倍，所得比例乘以该差即为总质量为零的修正。带符号全变差距离以离差平方和乘以一个显式乘数为上界，该乘数的分子为九，分母为共同成功概率平方的两倍。",
+      "credit": "斯蒂芬·德萨尔沃在二〇二六年关于负二项和超负二项分布的斯坦方法预印本中提出开放问题二。Trureturing 贡献者给出所用的显式修正和乘数，并在已登记的 Lean 定理中证明该上界。",
+      "motivation": "取各独立几何计数的继续概率的算术平均，能抵消求和分布在共同参数附近的一阶变化。离差平方和的显式上界量化带符号逼近的误差。",
+      "statement": "设 \\(c\\ge 1\\) 为整数，\\(X_1,\\dots,X_c\\) 相互独立，且 \\(X_j\\sim\\mathrm{Geom}(1-y_j)\\)，其中 \\(0<y_j<1\\)。令\n\\[\nW=\\sum_{j=1}^c X_j,\\qquad w=\\frac{1}{c}\\sum_{j=1}^c y_j,\\qquad S_2=\\sum_{j=1}^c (y_j-w)^2.\n\\]\n记 \\(P=\\mathrm{NB}(c,w)\\)，记 \\(T\\) 为将 \\(\\mathrm{NB}(c+2,w)\\) 向上平移两个单位所得的分布。取带符号修正\n\\[\n\\Delta=\\frac{S_2}{2(1-w)^2}(T-P).\n\\]\n证明以下二阶界\n\\[\nd_{\\mathrm{TV}}\\bigl(\\mathcal L(W),P+\\Delta\\bigr)\\leq \\frac{9}{2(1-w)^2}S_2.\n\\]",
+      "title": "均值匹配的几何随机变量之和的二阶界（DeSalvo，开放问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153419-B400-DeSalvoGeometricSumSecondOrderBound",
+  "review_scope": {
+    "boundary_cases": "Shape one and homogeneous vectors are included. In each case the signed correction and distance vanish. The strict continuation bounds keep the common success probability positive.",
+    "correspondence": {
+      "conclusion": "The specified correction is added to the negative-binomial reference. The signed distance is at most the squared spread times nine divided by twice the squared common success probability.",
+      "correspondence": "The finite product of power series yields the convolution. The coefficient formulas and the half-sum of absolute differences implement the stated masses and signed distance on the nonnegative integers.",
+      "definitions": "Geometric mass series convolve to give the independent sum. The reference, shifted law and correction use the common geometric mass and the arithmetic continuation parameter.",
+      "hypotheses": "For every positive integer shape the vector ranges over all real vectors of that length with entries strictly between zero and one. Independence determines the sum law from these marginals.",
+      "reviewer": "site-review-czmOcnDJU7HLoPB6V6OVQk6DlYbKa1SsthbVcoE9XaA",
+      "scope": "The frozen theorem supplies one explicit correction and bound across the entire domain of the original constructive question. At each fixed arithmetic continuation probability the multiplier works for all shapes and vectors.",
+      "source_statement": "DeSalvo’s second open problem asks for a signed total variation estimate with an explicit constant multiplying the squared spread about the arithmetic continuation parameter."
+    },
+    "dependencies": "The frozen target imports Mathlib. DeSalvo supplies the question and probability conventions. The external proof candidate uses the pinned Trureturing theorem and its approximation definitions.",
+    "domains": "Count indices are nonnegative integers and the shape is a positive integer. The continuation probabilities and the signed mass coefficients are real.",
+    "nonvacuity": "A shape of two with entries nine and eleven twentieths has mean one half and a positive squared spread. Its geometric factors and the signed mass are absolutely summable.",
+    "preparer": "site-publication-2945b119d901ca2466a84f023eedeb682ef191b1",
+    "reviewer": "site-review-czmOcnDJU7HLoPB6V6OVQk6DlYbKa1SsthbVcoE9XaA",
+    "source_sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844",
+    "target_digest": "72f22ba3ed74de48b7955cd26202ef23d3386260163d33a75798929c77c88c23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen DeSalvo"
+    ],
+    "locator": "arXiv:2611.00275v1, §6, Open Problem 2 (printed p. 34), with the domain from Corollary 2.14 and the arithmetic match in Remark 2.18.",
+    "path": "README.md",
+    "prior_credit": "DeSalvo records first-order cancellation for arithmetic-mean-matched continuation probabilities and reports numerical second-order behavior. The TrureTuring contributors give the explicit mass-zero signed correction and prove its distance bound in GeometricSum.Correction.result at the pinned revision.",
+    "revision": "2945b119d901ca2466a84f023eedeb682ef191b1",
+    "sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844"
+  },
+  "source_digest": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844",
+  "sources": {
+    "README.md": {
+      "sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The mass series of a geometric count on ℕ, with continuation probability y. -/\nnoncomputable def DeSalvoGeometricSum.geomLaw (y : ℝ) : PowerSeries ℝ :=\n  PowerSeries.mk fun n : ℕ => (1 - y) * y ^ n\n\n/-- Multiplying the mass series convolves the independent count laws. -/\nnoncomputable def DeSalvoGeometricSum.countLaw {c : ℕ} (y : Fin c → ℝ) : PowerSeries ℝ :=\n  Finset.prod Finset.univ (fun j : Fin c => DeSalvoGeometricSum.geomLaw (y j))\n\nnoncomputable def DeSalvoGeometricSum.nb (c : ℕ) (w : ℝ) : PowerSeries ℝ :=\n  DeSalvoGeometricSum.geomLaw w ^ c\n\nnoncomputable def DeSalvoGeometricSum.mean {c : ℕ} (y : Fin c → ℝ) : ℝ :=\n  Finset.sum Finset.univ (fun j : Fin c => y j) / (c : ℝ)\n\nnoncomputable def DeSalvoGeometricSum.spread {c : ℕ} (y : Fin c → ℝ) (r : ℕ) : ℝ :=\n  Finset.sum Finset.univ (fun j : Fin c => |y j - DeSalvoGeometricSum.mean y| ^ r)\n\n/-- The mass series of a count obtained by adding two to an NB(c + 2, w) count. -/\nnoncomputable def DeSalvoGeometricSum.shiftedNB (c : ℕ) (w : ℝ) : PowerSeries ℝ :=\n  PowerSeries.X ^ 2 * DeSalvoGeometricSum.nb (c + 2) w\n\n/-- The signed quadratic correction has total mass zero on the stated domain. -/\nnoncomputable def DeSalvoGeometricSum.correction {c : ℕ} (y : Fin c → ℝ) : PowerSeries ℝ :=\n  let w := DeSalvoGeometricSum.mean y\n  PowerSeries.C (DeSalvoGeometricSum.spread y 2 / (2 * (1 - w) ^ 2)) *\n    (DeSalvoGeometricSum.shiftedNB c w - DeSalvoGeometricSum.nb c w)\n\n/-- Half the sum of absolute coefficient differences, also for signed masses. -/\nnoncomputable def DeSalvoGeometricSum.tv (p q : PowerSeries ℝ) : ℝ :=\n  (tsum fun n : ℕ => |PowerSeries.coeff n p - PowerSeries.coeff n q|) / 2\n\n/-- DeSalvo, Open Problem 2, with an explicit quadratic correction and bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (c : ℕ) (y : Fin c → ℝ), 0 < c →\n    (∀ j : Fin c, 0 < y j) → (∀ j : Fin c, y j < 1) →\n      let w := DeSalvoGeometricSum.mean y\n      DeSalvoGeometricSum.tv (DeSalvoGeometricSum.countLaw y)\n        (DeSalvoGeometricSum.nb c w + DeSalvoGeometricSum.correction y) ≤\n        (9 / (2 * (1 - w) ^ 2)) * DeSalvoGeometricSum.spread y 2\n",
+    "state": "preparing",
+    "target_digest": "72f22ba3ed74de48b7955cd26202ef23d3386260163d33a75798929c77c88c23"
+  },
+  "target_id": "proposition"
+}

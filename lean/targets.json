@@ -24,6 +24,30 @@
           "value": "该估计量化了匹配几何分布继续概率的算术平均后，负二项逼近中一阶误差抵消的效果，并以参数离差平方和控制显式带符号逼近的误差。"
         }
       },
+      "review": {
+        "boundary_cases": "Shape one and homogeneous vectors are included. In each case the signed correction and distance vanish. The strict continuation bounds keep the common success probability positive.",
+        "correspondence": {
+          "conclusion": "The specified correction is added to the negative-binomial reference. The signed distance is at most the squared spread times nine divided by twice the squared common success probability.",
+          "correspondence": "The finite product of power series yields the convolution. The coefficient formulas and the half-sum of absolute differences implement the stated masses and signed distance on the nonnegative integers.",
+          "definitions": "Geometric mass series convolve to give the independent sum. The reference, shifted law and correction use the common geometric mass and the arithmetic continuation parameter.",
+          "hypotheses": "For every positive integer shape the vector ranges over all real vectors of that length with entries strictly between zero and one. Independence determines the sum law from these marginals.",
+          "reviewer": "site-review-czmOcnDJU7HLoPB6V6OVQk6DlYbKa1SsthbVcoE9XaA",
+          "scope": "The frozen theorem supplies one explicit correction and bound across the entire domain of the original constructive question. At each fixed arithmetic continuation probability the multiplier works for all shapes and vectors.",
+          "source_statement": "DeSalvo’s second open problem asks for a signed total variation estimate with an explicit constant multiplying the squared spread about the arithmetic continuation parameter."
+        },
+        "dependencies": "The frozen target imports Mathlib. DeSalvo supplies the question and probability conventions. The external proof candidate uses the pinned Trureturing theorem and its approximation definitions.",
+        "domains": "Count indices are nonnegative integers and the shape is a positive integer. The continuation probabilities and the signed mass coefficients are real.",
+        "evidence": {
+          "audit_sha256": "510371eb1a81c58a5e4932cdac3bc8c2eba4bb9b416394cac434ce997aa2a86b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c581213dddb19c791912bd45ae5d121de2d7c1eeef4655769cefc904ded87a1"
+        },
+        "nonvacuity": "A shape of two with entries nine and eleven twentieths has mean one half and a positive squared spread. Its geometric factors and the signed mass are absolutely summable.",
+        "preparer": "site-publication-2945b119d901ca2466a84f023eedeb682ef191b1",
+        "reviewer": "site-review-czmOcnDJU7HLoPB6V6OVQk6DlYbKa1SsthbVcoE9XaA",
+        "source_sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844",
+        "target_digest": "72f22ba3ed74de48b7955cd26202ef23d3386260163d33a75798929c77c88c23"
+      },
       "source": {
         "authors": [
           "Stephen DeSalvo"
@@ -34,7 +58,7 @@
         "revision": "2945b119d901ca2466a84f023eedeb682ef191b1",
         "sha256": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "72f22ba3ed74de48b7955cd26202ef23d3386260163d33a75798929c77c88c23"
     }
   }

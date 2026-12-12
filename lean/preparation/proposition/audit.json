@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Shape one is included. The statement requires a positive shape and continuation probabilities strictly inside the unit interval.",
+      "clause": "domain",
+      "conclusion": "Every input satisfying the hypotheses is subject to the same signed distance estimate.",
+      "definitions": "Finite indexing gives one entry per summand. Its starting index relabels the paper’s list.",
+      "dependencies": "Corollary 2.14 gives independence and the open continuation domain for the geometric sum.",
+      "hypotheses": "The positive shape and the two separate pointwise inequalities enforce the required open probability domain.",
+      "nonvacuity": "For shape two, entries nine and eleven twentieths satisfy the hypotheses and give positive spread.",
+      "quantifiers": "The proposition covers every positive number of summands and all continuation vectors of that length.",
+      "scope_and_credit": "Stephen DeSalvo poses the question using this setting. The Lean target retains every admissible vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count zero an individual geometric mass equals the success probability. At shape one the product has a single factor.",
+      "clause": "geometric-sum",
+      "conclusion": "The first argument of the signed distance is the exact law of the independent geometric sum.",
+      "definitions": "The coefficient is the success probability multiplied by the continuation probability to the count power. Multiplication gives convolution.",
+      "dependencies": "Lemma 2.2 supplies the geometric convention. Corollary 2.14 supplies the heterogeneous independent sum.",
+      "hypotheses": "The strict continuation bounds give normalized masses and independence makes convolution the exact sum law.",
+      "nonvacuity": "Each geometric mass sums to one. Finite convolution gives a mass of one on all nonnegative counts.",
+      "quantifiers": "Each summand has a geometric coefficient at every nonnegative count. The finite product includes every summand.",
+      "scope_and_credit": "The full law requested by DeSalvo is represented by its entire sequence of coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shape one and homogeneous vectors have zero spread. Admissible heterogeneous vectors allow positive spread.",
+      "clause": "mean-and-spread",
+      "conclusion": "The average supplies the reference parameter and the squared spread supplies the scale of the bound.",
+      "definitions": "The mean divides the finite sum by the positive shape. Squared absolute deviations equal ordinary squared deviations.",
+      "dependencies": "Remark 2.18 identifies the arithmetic average. Open Problem 2 uses its squared deviations.",
+      "hypotheses": "The average of this nonempty vector belongs to the open unit interval because all its entries do.",
+      "nonvacuity": "The entries nine and eleven twentieths give mean one half and squared spread one two-hundredth.",
+      "quantifiers": "Both sums use every continuation index, for the same shape that indexes the exact count law.",
+      "scope_and_credit": "The original question matches the arithmetic mean of continuation probabilities, which is the parameter used by the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shape one the reference is geometric. For equal entries it equals the count law of the vector.",
+      "clause": "negative-binomial",
+      "conclusion": "The resulting law is the unshifted reference, and it is subtracted in the construction of the correction.",
+      "definitions": "The power of the common geometric mass series gives the sum of the indicated number of independent copies.",
+      "dependencies": "Definition 2.1 and Lemma 2.2 identify the negative-binomial convention, and Remark 2.18 gives the parameter.",
+      "hypotheses": "The common continuation parameter lies inside the unit interval, so each copy is a normalized mass.",
+      "nonvacuity": "Each admissible vector supplies its uniquely defined arithmetic mean and hence a probability reference mass.",
+      "quantifiers": "The reference law is available for all admissible shapes at the arithmetic continuation probability.",
+      "scope_and_credit": "DeSalvo’s question uses the positive integer shapes of the geometric-sum model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficients at zero and one vanish. The coefficient at two is the zero-count mass of the increased-shape law.",
+      "clause": "shifted-negative-binomial",
+      "conclusion": "The shifted law is the positive term in the difference used to define the signed correction.",
+      "definitions": "The shape is increased by two. Multiplying by the series variable squared translates all count indices up by two.",
+      "dependencies": "The fixed Trureturing Approximation module supplies the shift. The base law uses DeSalvo’s probability convention.",
+      "hypotheses": "The base law for this shift has positive integer shape and continuation probability inside the unit interval.",
+      "nonvacuity": "The mass remains one after adding two to a count sampled from the increased-shape negative binomial.",
+      "quantifiers": "The construction assigns a shifted law to each admissible shape and its arithmetic continuation mean.",
+      "scope_and_credit": "The two-count shift and increased shape are choices in the Trureturing construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correction vanishes for homogeneous inputs, including shape one, because the squared spread is zero.",
+      "clause": "signed-correction",
+      "conclusion": "The difference has mass zero and the signed approximation has mass one after adding the correction.",
+      "definitions": "The shifted law minus the original reference is scaled by squared spread divided by twice the squared common success probability.",
+      "dependencies": "The scale, shift and subtraction order agree with the pinned Trureturing Approximation correction.",
+      "hypotheses": "Both laws in the difference have unit mass and the common success probability is positive.",
+      "nonvacuity": "With heterogeneous entries the scalar can be positive. At count zero the shifted law and reference have different masses.",
+      "quantifiers": "Every admissible vector determines a signed correction using its own arithmetic mean and squared spread.",
+      "scope_and_credit": "DeSalvo requests a signed correction. Trureturing provides the particular construction frozen here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance is zero for identical masses and includes the absolute difference at the zeroth coefficient.",
+      "clause": "signed-distance",
+      "conclusion": "The signed variation distance compares the exact sum law to the reference law with the given correction added.",
+      "definitions": "The absolute value applies to each coefficient difference individually. The entire sum is divided by two.",
+      "dependencies": "The Mathlib infinite sum and coefficient operations give the same distance as the pinned Approximation module.",
+      "hypotheses": "The geometric masses are absolutely summable. Finite convolution and finite signed linear combinations preserve absolute summability.",
+      "nonvacuity": "Geometric decay and the finite convolution structure give convergence of the absolute coefficient sum.",
+      "quantifiers": "The coefficient differences range over all nonnegative counts, including count zero.",
+      "scope_and_credit": "The original question’s signed approximation uses the half-sum convention in this explicit solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shape one and homogeneous vectors give zero on both sides. Either continuation endpoint can be approached within the domain.",
+      "clause": "upper-bound",
+      "conclusion": "The signed distance to the corrected reference is on the left of a weak upper inequality, as requested.",
+      "definitions": "The multiplier has numerator nine and denominator twice the square of the common success probability. It multiplies the squared spread.",
+      "dependencies": "The signed-distance conjunct of Correction.result bounds the error by a minimum. Its first term gives the claimed upper bound.",
+      "hypotheses": "The mean lies below one, giving a strictly positive denominator throughout the domain.",
+      "nonvacuity": "At the example with entries nine and eleven twentieths the right-hand side is positive and equals nine hundredths.",
+      "quantifiers": "The inequality covers every admissible shape and vector, with one explicit multiplier for any fixed arithmetic mean.",
+      "scope_and_credit": "DeSalvo asks for an explicit squared-spread estimate. The frozen multiplier and correction are supplied by Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c581213dddb19c791912bd45ae5d121de2d7c1eeef4655769cefc904ded87a1",
+  "repository": "lean4human/L4H-20261209-153419-B400-DeSalvoGeometricSumSecondOrderBound",
+  "reviewer_operation": "site-review-czmOcnDJU7HLoPB6V6OVQk6DlYbKa1SsthbVcoE9XaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "DeSalvo’s Open Problem 2 in Section Six asks for a signed correction to the negative binomial and an explicit bound proportional to the squared spread about the arithmetic continuation parameter. Lemma 2.2 fixes the count normalization, Corollary 2.14 gives independence and the open continuation domain, and Remark 2.18 fixes the arithmetic match. The proposition instantiates the correction and multiplier supplied by the registered Trureturing solution and states the full signed total variation inequality on the admissible domain.",
+  "source_digest": "b7c606f4ce19195a4a630b90a1b7021793283e03d075e47368a01f0f851c6844",
+  "target_id": "proposition"
+}
